@@ -6,17 +6,17 @@
       "request": "launch",
       "name": "Client",
       "presentation": {
-        "group": "Mod Development - spellelemental-1.21.1",
+        "group": "Mod Development - Spell Elemental Mod",
         "order": 0
       },
-      "projectName": "spellelemental-1.21.1",
+      "projectName": "Spell Elemental Mod",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\build\\moddev\\clientRunProgramArgs.txt"
+        "@C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\build\\moddev\\clientRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\build\\moddev\\clientRunVmArgs.txt",
-        "-Dfml.modFolders\u003dspellelemental%%C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\bin\\main"
+        "@C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dspellelemental%%C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -28,17 +28,17 @@
       "request": "launch",
       "name": "Data",
       "presentation": {
-        "group": "Mod Development - spellelemental-1.21.1",
+        "group": "Mod Development - Spell Elemental Mod",
         "order": 1
       },
-      "projectName": "spellelemental-1.21.1",
+      "projectName": "Spell Elemental Mod",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\build\\moddev\\dataRunProgramArgs.txt"
+        "@C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\build\\moddev\\dataRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\build\\moddev\\dataRunVmArgs.txt",
-        "-Dfml.modFolders\u003dspellelemental%%C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\bin\\main"
+        "@C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\build\\moddev\\dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003dspellelemental%%C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -50,17 +50,17 @@
       "request": "launch",
       "name": "GameTestServer",
       "presentation": {
-        "group": "Mod Development - spellelemental-1.21.1",
+        "group": "Mod Development - Spell Elemental Mod",
         "order": 2
       },
-      "projectName": "spellelemental-1.21.1",
+      "projectName": "Spell Elemental Mod",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\build\\moddev\\gameTestServerRunProgramArgs.txt"
+        "@C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\build\\moddev\\gameTestServerRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\build\\moddev\\gameTestServerRunVmArgs.txt",
-        "-Dfml.modFolders\u003dspellelemental%%C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\bin\\main"
+        "@C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\build\\moddev\\gameTestServerRunVmArgs.txt",
+        "-Dfml.modFolders\u003dspellelemental%%C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -72,17 +72,17 @@
       "request": "launch",
       "name": "Server",
       "presentation": {
-        "group": "Mod Development - spellelemental-1.21.1",
+        "group": "Mod Development - Spell Elemental Mod",
         "order": 3
       },
-      "projectName": "spellelemental-1.21.1",
+      "projectName": "Spell Elemental Mod",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\build\\moddev\\serverRunProgramArgs.txt"
+        "@C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\build\\moddev\\serverRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\build\\moddev\\serverRunVmArgs.txt",
-        "-Dfml.modFolders\u003dspellelemental%%C:\\Users\\Administrator\\Documents\\MC文件\\spellelemental-1.21.1\\bin\\main"
+        "@C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dspellelemental%%C:\\Users\\Administrator\\Documents\\MC文件\\Spell Elemental Mod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
