@@ -8,7 +8,6 @@ import com.chadate.spellelemental.data.SpellAttachments;
 import com.chadate.spellelemental.element.reaction.data.ElementReactionRegistry;
 import com.chadate.spellelemental.util.ReactionInjuryFormula;
 import com.chadate.spellelemental.event.element.ElementDecaySystem;
-import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -20,11 +19,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
+
 import java.util.Map;
 /**
  * 元素反应处理器
@@ -34,8 +34,9 @@ public class ElementReactionHandler {
 
     /**
      * 伤害类型反应
+     * 使用 LivingIncomingDamageEvent 以便在护甲计算之前修改伤害
      */
-    public static void damageTypeReaction(LivingDamageEvent.Pre event) {
+    public static void damageTypeReaction(LivingIncomingDamageEvent event) {
         // 若无任何 damage 类型的反应或未建立任何组合索引，直接返回
         if (ElementReactionRegistry.getDamageReactions().isEmpty()) return;
         if (!ElementReactionRegistry.hasAnyDamageCombos()) return;
@@ -255,10 +256,10 @@ public class ElementReactionHandler {
 
     // -------------- 通用效果执行 --------------
 
-    private static void applyEffectsForReaction(LivingDamageEvent.Pre event, String reactionId,
-                                                String matchedSource, String matchedTarget,
-                                                Entity attacker, LivingEntity victim,
-                                                int elementsAmount) {
+    private static void applyEffectsForReaction(LivingIncomingDamageEvent event, String reactionId,
+                                            String matchedSource, String matchedTarget,
+                                            Entity attacker, LivingEntity victim,
+                                            int elementsAmount) {
         if (reactionId == null) return;
         // 优先方向化效果
         List<ElementReactionRegistry.ReactionEffect> effects = ElementReactionRegistry.getDirectionalEffects(matchedSource, matchedTarget);
@@ -268,7 +269,7 @@ public class ElementReactionHandler {
         }
         if (effects.isEmpty()) return;
 
-        float damage = event.getOriginalDamage();
+        float damage = event.getAmount();
         for (ElementReactionRegistry.ReactionEffect eff : effects) {
             if (eff == null || eff.type.isEmpty()) continue;
             switch (eff.type) {
@@ -288,8 +289,8 @@ public class ElementReactionHandler {
                 }
             }
         }
-        if (damage != event.getOriginalDamage()) {
-            event.setNewDamage(damage);
+        if (damage != event.getAmount()) {
+            event.setAmount(damage);
         }
         
         // 应用属性效果（优先方向化，无则回退全局）
@@ -435,7 +436,7 @@ public class ElementReactionHandler {
      * - 半径 eff.radius <= 0 则不生效。
      * - 伤害来源优先继承 event 的 DamageSource；其他 source 模式暂留扩展。
      */
-    private static void applyAoeEffect(LivingDamageEvent.Pre event, float baseDamage,
+    private static void applyAoeEffect(LivingIncomingDamageEvent event, float baseDamage,
                                        ElementReactionRegistry.ReactionEffect eff,
                                        Entity attackerEntity, LivingEntity victim,
                                        int elementsAmount) {

@@ -62,7 +62,6 @@ public class SpellElemental {
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC, String.format("%s-client.toml", SpellElemental.MODID));
         modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC, String.format("%s-server.toml", SpellElemental.MODID));
 
-        // 刷新服务端配置覆盖缓存：在加载/重载时清空，确保游戏内修改立刻生效
         modEventBus.addListener((ModConfigEvent.Loading e) -> {
             if (e.getConfig().getSpec() == ServerConfig.SPEC) {
                 ServerConfig.invalidateCache();
