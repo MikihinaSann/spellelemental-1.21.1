@@ -2,8 +2,11 @@ package com.chadate.spellelemental.integration.jei;
 
 import com.chadate.spellelemental.SpellElemental;
 import com.chadate.spellelemental.integration.jei.category.SwordOilApplicationCategory;
+import com.chadate.spellelemental.integration.jei.category.ElementReactionCategory;
 import com.chadate.spellelemental.integration.jei.recipe.SwordOilApplicationRecipe;
+import com.chadate.spellelemental.integration.jei.recipe.ElementReactionRecipe;
 import com.chadate.spellelemental.integration.jei.data.SwordOilConfigLoader;
+import com.chadate.spellelemental.integration.jei.data.ElementReactionJEIData;
 import com.chadate.spellelemental.register.ModBlocks;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -32,6 +35,10 @@ public class SpellElementalJEIPlugin implements IModPlugin {
     // 剑油应用配方类型
     public static final RecipeType<SwordOilApplicationRecipe> SWORD_OIL_APPLICATION = 
         RecipeType.create(SpellElemental.MODID, "sword_oil_application", SwordOilApplicationRecipe.class);
+    
+    // 元素反应配方类型
+    public static final RecipeType<ElementReactionRecipe> ELEMENT_REACTION = 
+        RecipeType.create(SpellElemental.MODID, "element_reaction", ElementReactionRecipe.class);
 
     @Override
     public @NotNull ResourceLocation getPluginUid() {
@@ -41,6 +48,7 @@ public class SpellElementalJEIPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new SwordOilApplicationCategory(registration.getJeiHelpers().getGuiHelper()));
+        registration.addRecipeCategories(new ElementReactionCategory(registration.getJeiHelpers().getGuiHelper()));
     }
 
 
@@ -51,8 +59,13 @@ public class SpellElementalJEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        // 注册剑油应用配方
         List<SwordOilApplicationRecipe> recipes = createSwordOilApplicationRecipes();
         registration.addRecipes(SWORD_OIL_APPLICATION, recipes);
+        
+        // 注册元素反应配方
+        List<ElementReactionRecipe> reactionRecipes = ElementReactionJEIData.generateReactionRecipes();
+        registration.addRecipes(ELEMENT_REACTION, reactionRecipes);
     }
     
     /**

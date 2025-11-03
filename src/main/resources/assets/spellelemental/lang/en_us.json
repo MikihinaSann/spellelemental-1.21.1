@@ -14,6 +14,49 @@
   "reaction.spellelemental.melt": "Melt",
   "reaction.spellelemental.overload": "Overload",
   "reaction.spellelemental.vaporize": "Vaporize",
+  "reaction.spellelemental.superconduct": "Superconduct",
+  "reaction.spellelemental.quicken": "Quicken",
+  "reaction.spellelemental.aggravate": "Aggravate",
+  "reaction.spellelemental.spread": "Spread",
+  "reaction.spellelemental.coagulation": "Coagulation",
+  "reaction.spellelemental.burning": "Burning",
+  "reaction.spellelemental.boiling": "Boiling",
+
+  "jei.spellelemental.melt.effect.damage": "Damage: 2.0x (Fire→Ice) / 1.5x (Ice→Fire)",
+  "jei.spellelemental.melt.effect.astral": "Scales with Astral Blessing",
+  "jei.spellelemental.melt.description": "Strong single-target burst damage. Fire melts Ice for 2x damage!",
+
+  "jei.spellelemental.overload.effect.aoe": "AOE Explosion (1.5 block radius)",
+  "jei.spellelemental.overload.effect.formula": "Damage based on element amount",
+  "jei.spellelemental.overload.description": "Explosive AOE reaction. Great for clearing groups of enemies!",
+
+  "jei.spellelemental.superconduct.effect.aoe": "AOE Damage (1.5 block radius)",
+  "jei.spellelemental.superconduct.effect.debuff": "Physical Resistance -40% (12 seconds)",
+  "jei.spellelemental.superconduct.description": "Reduces target's physical resistance. Perfect for physical damage teams!",
+
+  "jei.spellelemental.quicken.effect.transform": "Creates Quicken element (200 points)",
+  "jei.spellelemental.quicken.description": "Foundation reaction. Enables Aggravate (Lightning) and Spread (Nature).",
+
+  "jei.spellelemental.aggravate.effect.damage": "Damage: 1.15x",
+  "jei.spellelemental.aggravate.effect.repeatable": "Does not consume Quicken element - repeatable!",
+  "jei.spellelemental.aggravate.description": "Requires Quicken element. High-frequency Lightning damage boost.",
+
+  "jei.spellelemental.spread.effect.damage": "Damage: 1.25x",
+  "jei.spellelemental.spread.effect.repeatable": "Does not consume Quicken element - repeatable!",
+  "jei.spellelemental.spread.description": "Requires Quicken element. Nature version with higher damage multiplier.",
+
+  "jei.spellelemental.coagulation.effect.damage": "Damage: 1.25x",
+  "jei.spellelemental.coagulation.effect.debuff": "Healing Power -50% (6 seconds)",
+  "jei.spellelemental.coagulation.description": "Anti-healing mechanism. Excellent for PVP and boss fights!",
+
+  "jei.spellelemental.burning.effect.dot": "Every 3 ticks continuous fire damage (2.5x Nature / 1.5x Quicken)",
+  "jei.spellelemental.burning.effect.attachment": "Applies Fire element each tick (200 points)",
+  "jei.spellelemental.burning.description": "Powerful DOT reaction. Burns enemies over time!",
+
+  "jei.spellelemental.boiling.effect.dot": "Every 5 ticks continuous damage (2.0x multiplier)",
+  "jei.spellelemental.boiling.effect.debuff": "Weakness I effect (5 seconds)",
+  "jei.spellelemental.boiling.effect.attachment": "75% chance to apply Blood element (200 points)",
+  "jei.spellelemental.boiling.description": "DOT with attack reduction. Weakens enemy offensive capability.",
 
   "element.spellelemental.physical_resistance_down": "Physical Resistance Down",
   "element.spellelemental.physical_resistance_down.description": "Physical resistance decreased, takes increased physical damage",
@@ -51,6 +94,7 @@
   "element.spellelemental.lightning": "Lightning",
   "element.spellelemental.nature": "Nature",
   "element.spellelemental.blood": "Blood",
+  "element.spellelemental.quicken": "Quicken",
 
   "tooltip.spellelemental.sword_oil.title": "Element Properties",
   "tooltip.spellelemental.sword_oil.element": "Element Type: %s",
@@ -71,10 +115,13 @@
   "tooltip.spellelemental.sword.remaining_attacks": "Remaining Attacks: %d times",
 
   "jei.spellelemental.category.sword_oil_application": "Essential Oil Application",
+  "jei.spellelemental.category.element_reaction": "Element Reaction",
   "jei.spellelemental.element_type": "Element Type: %s",
   "jei.spellelemental.element_amount": "Element Amount: %d points",
   "jei.spellelemental.usage_instruction": "Place sword on sword stand, right-click with essential oil",
   "jei.spellelemental.drag_to_rotate": "Drag to rotate sword stand",
+  "jei.spellelemental.trigger_type.damage": "Trigger: On Damage",
+  "jei.spellelemental.trigger_type.tick": "Trigger: Continuous (DOT)",
 
   "item.spellelemental.stellar_fragment": "Stellar Fragment",
   

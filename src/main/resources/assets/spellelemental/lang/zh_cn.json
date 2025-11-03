@@ -14,6 +14,49 @@
   "reaction.spellelemental.melt": "融化",
   "reaction.spellelemental.overload": "超载",
   "reaction.spellelemental.vaporize": "蒸发",
+  "reaction.spellelemental.superconduct": "超导",
+  "reaction.spellelemental.quicken": "激化",
+  "reaction.spellelemental.aggravate": "超激化",
+  "reaction.spellelemental.spread": "蔓延",
+  "reaction.spellelemental.coagulation": "凝血",
+  "reaction.spellelemental.burning": "燃烧",
+  "reaction.spellelemental.boiling": "沸腾",
+
+  "jei.spellelemental.melt.effect.damage": "伤害: 2.0x (火→冰) / 1.5x (冰→火)",
+  "jei.spellelemental.melt.effect.astral": "受星耀祝福影响",
+  "jei.spellelemental.melt.description": "强力的单体爆发伤害。火融冰造成 2 倍伤害！",
+
+  "jei.spellelemental.overload.effect.aoe": "AOE 爆炸 (1.5 格半径)",
+  "jei.spellelemental.overload.effect.formula": "伤害基于元素量计算",
+  "jei.spellelemental.overload.description": "爆炸型 AOE 反应。适合清理成群敌人！",
+
+  "jei.spellelemental.superconduct.effect.aoe": "AOE 伤害 (1.5 格半径)",
+  "jei.spellelemental.superconduct.effect.debuff": "物理抗性 -40% (12秒)",
+  "jei.spellelemental.superconduct.description": "降低目标物理抗性。适合物理输出队伍！",
+
+  "jei.spellelemental.quicken.effect.transform": "生成激化元素 (200点)",
+  "jei.spellelemental.quicken.description": "基础反应。启动超激化（雷）和蔓延（草）。",
+
+  "jei.spellelemental.aggravate.effect.damage": "伤害: 1.15x",
+  "jei.spellelemental.aggravate.effect.repeatable": "不消耗激化元素 - 可重复触发！",
+  "jei.spellelemental.aggravate.description": "需要激化元素。高频率雷系伤害提升。",
+
+  "jei.spellelemental.spread.effect.damage": "伤害: 1.25x",
+  "jei.spellelemental.spread.effect.repeatable": "不消耗激化元素 - 可重复触发！",
+  "jei.spellelemental.spread.description": "需要激化元素。草系版本，伤害倍率更高。",
+
+  "jei.spellelemental.coagulation.effect.damage": "伤害: 1.25x",
+  "jei.spellelemental.coagulation.effect.debuff": "治疗力 -50% (6秒)",
+  "jei.spellelemental.coagulation.description": "反治疗机制。适合 PVP 和 BOSS 战！",
+
+  "jei.spellelemental.burning.effect.dot": "每 3 tick 持续火焰伤害 (2.5x 草 / 1.5x 激化)",
+  "jei.spellelemental.burning.effect.attachment": "每 tick 附着火元素 (200点)",
+  "jei.spellelemental.burning.description": "强力 DOT 反应。持续燃烧敌人！",
+
+  "jei.spellelemental.boiling.effect.dot": "每 5 tick 持续伤害 (2.0x 倍率)",
+  "jei.spellelemental.boiling.effect.debuff": "虚弱 I 效果 (5秒)",
+  "jei.spellelemental.boiling.effect.attachment": "75% 概率附着血元素 (200点)",
+  "jei.spellelemental.boiling.description": "DOT + 攻击削弱。降低敌人攻击力。",
 
   "element.spellelemental.physical_resistance_down": "物理抗性下降",
   "element.spellelemental.physical_resistance_down.description": "物理抗性下降，受到的物理伤害增加",
@@ -72,6 +115,7 @@
   "element.spellelemental.lightning": "雷电",
   "element.spellelemental.nature": "自然",
   "element.spellelemental.blood": "鲜血",
+  "element.spellelemental.quicken": "激化",
 
   "tooltip.spellelemental.sword_oil.element": "元素类型: %s",
   "tooltip.spellelemental.sword_oil.amount": "元素量: %s 点",
@@ -80,10 +124,13 @@
   "message.spellelemental.sword_oil.depleted": "武器上的%s元素已耗尽",
 
   "jei.spellelemental.category.sword_oil_application": "元素附魔",
+  "jei.spellelemental.category.element_reaction": "元素反应",
   "jei.spellelemental.element_type": "元素类型: %s",
   "jei.spellelemental.element_amount": "元素量: %d 点",
   "jei.spellelemental.usage_instruction": "将剑放在剑座上，右键使用精油",
   "jei.spellelemental.drag_to_rotate": "拖拽旋转查看剑座",
+  "jei.spellelemental.trigger_type.damage": "触发方式: 伤害触发",
+  "jei.spellelemental.trigger_type.tick": "触发方式: 持续触发 (DOT)",
 
 
   "itemGroup.spellelemental": "法术元素"
