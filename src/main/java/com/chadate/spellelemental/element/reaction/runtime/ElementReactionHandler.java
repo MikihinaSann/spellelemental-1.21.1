@@ -2,7 +2,7 @@ package com.chadate.spellelemental.element.reaction.runtime;
 
 import com.chadate.spellelemental.SpellElemental;
 import com.chadate.spellelemental.register.ModAttributes;
-import com.chadate.spellelemental.network.ElementData;
+import com.chadate.spellelemental.network.ElementSyncManager;
 import com.chadate.spellelemental.data.ElementContainerAttachment;
 import com.chadate.spellelemental.data.SpellAttachments;
 import com.chadate.spellelemental.element.reaction.data.ElementReactionRegistry;
@@ -23,7 +23,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -225,12 +224,10 @@ public class ElementReactionHandler {
         int next = cur - amount;
         if (next <= 0) {
             container.remove(elementId);
-            // 同步到所有客户端：元素被移除（值为0）
-            PacketDistributor.sendToAllPlayers(new ElementData(entity.getId(), elementId, 0));
+            ElementSyncManager.syncChanged(entity, elementId, 0);
         } else {
             container.setValue(elementId, next);
-            // 同步到所有客户端：更新后的剩余时长/数值
-            PacketDistributor.sendToAllPlayers(new ElementData(entity.getId(), elementId, next));
+            ElementSyncManager.syncChanged(entity, elementId, next);
         }
     }
 
@@ -341,7 +338,7 @@ public class ElementReactionHandler {
         int attackerId = (attacker != null) ? attacker.getId() : -1;
         container.markAppliedWithAttacker(elementKeyLower, gameTime, attackerId);
         ElementDecaySystem.track(victim);
-        PacketDistributor.sendToAllPlayers(new ElementData(victim.getId(), elementKeyLower, amount));
+        ElementSyncManager.syncApplied(victim, elementKeyLower, amount);
     }
 
     /**
@@ -761,7 +758,7 @@ public class ElementReactionHandler {
         // 跟踪衰减并同步给客户端
         ElementDecaySystem.track(entity);
         try {
-            PacketDistributor.sendToAllPlayers(new ElementData(entity.getId(), key, amount));
+            ElementSyncManager.syncApplied(entity, key, amount);
         } catch (Throwable ignored) {}
     }
 

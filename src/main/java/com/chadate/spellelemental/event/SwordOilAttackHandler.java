@@ -5,11 +5,10 @@ import com.chadate.spellelemental.data.ElementContainerAttachment;
 import com.chadate.spellelemental.data.SpellAttachments;
 import com.chadate.spellelemental.element.attachment.attack.SpellIcdTracker;
 import com.chadate.spellelemental.event.element.ElementDecaySystem;
-import com.chadate.spellelemental.network.ElementData;
+import com.chadate.spellelemental.network.ElementSyncManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +18,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * 剑油攻击事件处理器
@@ -208,16 +206,7 @@ public class SwordOilAttackHandler {
         // 记录攻击者信息用于反应追踪
         container.markAppliedWithAttacker(elementType.toLowerCase(), gameTime, attackerId);
         ElementDecaySystem.track(target);
-        
-        // 向附近的玩家同步元素状态
-        if (target.level() instanceof ServerLevel serverLevel) {
-            for (ServerPlayer player : serverLevel.players()) {
-                double distance = player.distanceTo(target);
-                if (distance <= 64.0) {
-                    PacketDistributor.sendToPlayer(player, new ElementData(target.getId(), elementType.toLowerCase(), elementAmount));
-                }
-            }
-        }
+        ElementSyncManager.syncApplied(target, elementType.toLowerCase(), elementAmount);
         return elementAmount;
     }
     
@@ -264,16 +253,7 @@ public class SwordOilAttackHandler {
         // 记录攻击者信息用于反应追踪
         container.markAppliedWithAttacker(elementType.toLowerCase(), gameTime, attackerId);
         ElementDecaySystem.track(target);
-        
-        // 向附近的玩家同步元素状态
-        if (target.level() instanceof ServerLevel serverLevel) {
-            for (ServerPlayer player : serverLevel.players()) {
-                double distance = player.distanceTo(target);
-                if (distance <= 64.0) {
-                    PacketDistributor.sendToPlayer(player, new ElementData(target.getId(), elementType.toLowerCase(), elementAmount));
-                }
-            }
-        }
+        ElementSyncManager.syncApplied(target, elementType.toLowerCase(), elementAmount);
     }
     
     /**

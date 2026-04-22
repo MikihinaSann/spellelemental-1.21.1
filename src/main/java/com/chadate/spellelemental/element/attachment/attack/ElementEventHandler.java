@@ -3,13 +3,13 @@ package com.chadate.spellelemental.element.attachment.attack;
 import com.chadate.spellelemental.SpellElemental;
 import com.chadate.spellelemental.config.ServerConfig;
 import com.chadate.spellelemental.network.ElementData;
+import com.chadate.spellelemental.network.ElementSyncManager;
 import com.chadate.spellelemental.data.ElementContainerAttachment;
 import com.chadate.spellelemental.data.SpellAttachments;
 import com.chadate.spellelemental.element.attachment.data.UnifiedElementAttachmentAssets;
 import com.chadate.spellelemental.event.element.ElementDecaySystem;
 import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -75,16 +75,7 @@ public class ElementEventHandler {
         // 记录攻击者信息用于tick反应追踪
         container.markAppliedWithAttacker(elementKeyLower, gameTime, attackerId);
         ElementDecaySystem.track(entity);
-
-        // 向附近的玩家同步
-        if (entity.level() instanceof ServerLevel serverLevel) {
-            for (ServerPlayer player : serverLevel.players()) {
-                double distance = player.distanceTo(entity);
-                if (distance <= 64.0) {
-                    PacketDistributor.sendToPlayer(player, new ElementData(entity.getId(), elementKeyLower, duration));
-                }
-            }
-        }
+        ElementSyncManager.syncApplied(entity, elementKeyLower, duration);
     }
 
     // 当玩家开始追踪（看见）某个实体时，同步该实体的元素状态快照
