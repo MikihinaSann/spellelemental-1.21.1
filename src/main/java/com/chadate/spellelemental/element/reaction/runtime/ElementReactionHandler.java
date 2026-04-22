@@ -8,6 +8,7 @@ import com.chadate.spellelemental.data.SpellAttachments;
 import com.chadate.spellelemental.element.reaction.data.ElementReactionRegistry;
 import com.chadate.spellelemental.util.ReactionInjuryFormula;
 import com.chadate.spellelemental.event.element.ElementDecaySystem;
+import net.blay09.mods.hardcorerevival.api.HardcoreRevivalAPI;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -33,10 +35,18 @@ import java.util.Map;
 public class ElementReactionHandler {
 
     /**
+     * 防止元素反应 AoE 造成的伤害再次触发反应，导致无限递归。
+     * 仅在服务端线程上使用，客户端不会进入此方法。
+     */
+    private static final ThreadLocal<Boolean> REACTION_IN_PROGRESS = ThreadLocal.withInitial(() -> false);
+
+    /**
      * 伤害类型反应
      * 使用 LivingIncomingDamageEvent 以便在护甲计算之前修改伤害
      */
     public static void damageTypeReaction(LivingIncomingDamageEvent event) {
+        // 防止 AoE 伤害触发的二次反应造成无限递归
+        if (REACTION_IN_PROGRESS.get()) return;
         // 若无任何 damage 类型的反应或未建立任何组合索引，直接返回
         if (ElementReactionRegistry.getDamageReactions().isEmpty()) return;
         if (!ElementReactionRegistry.hasAnyDamageCombos()) return;
@@ -44,6 +54,14 @@ public class ElementReactionHandler {
         DamageSource dmgSource = event.getSource();
         Entity direct = dmgSource.getDirectEntity();
         Entity attacker = dmgSource.getEntity();
+
+        // check if player is knock by Hardcore revival return
+        if (victim instanceof Player player) {
+            boolean checkKnockout = HardcoreRevivalAPI.isKnockedOut(player);
+            if (checkKnockout) {
+                return;
+            }
+        }
         
         // 收集候选元素：来源(攻击方)与目标(受击方)
         List<String> targetCandidates = collectPresentElements(victim);
@@ -495,12 +513,17 @@ public class ElementReactionHandler {
         var aabb = victim.getBoundingBox().inflate(radius);
         final DamageSource srcFinal = src;
         final LivingEntity attackerLiving = (attackerEntity instanceof LivingEntity le) ? le : null;
-        for (LivingEntity ent : victim.level().getEntitiesOfClass(LivingEntity.class, aabb, LivingEntity::isAlive)) {
-            if (!eff.damageVictim && ent == victim) continue;
-            if (!eff.damageAttacker && attackerLiving != null && ent == attackerLiving) continue;
-            if (ent.invulnerableTime > 0) continue;
+        REACTION_IN_PROGRESS.set(true);
+        try {
+            for (LivingEntity ent : victim.level().getEntitiesOfClass(LivingEntity.class, aabb, LivingEntity::isAlive)) {
+                if (!eff.damageVictim && ent == victim) continue;
+                if (!eff.damageAttacker && attackerLiving != null && ent == attackerLiving) continue;
+                if (ent.invulnerableTime > 0) continue;
 
-            ent.hurt(srcFinal, finalDamage);
+                ent.hurt(srcFinal, finalDamage);
+            }
+        } finally {
+            REACTION_IN_PROGRESS.set(false);
         }
     }
 
@@ -624,12 +647,17 @@ public class ElementReactionHandler {
 
         var aabb = center.getBoundingBox().inflate(radius);
         final DamageSource srcFinal = src;
-        for (LivingEntity ent : center.level().getEntitiesOfClass(LivingEntity.class, aabb, LivingEntity::isAlive)) {
-            // tick 上下文中，使用 damageAttacker 控制是否伤害中心实体；damageVictim 无语义
-            if (!eff.damageAttacker && ent == center) continue;
-            if (ent.invulnerableTime > 0) continue;
+        REACTION_IN_PROGRESS.set(true);
+        try {
+            for (LivingEntity ent : center.level().getEntitiesOfClass(LivingEntity.class, aabb, LivingEntity::isAlive)) {
+                // tick 上下文中，使用 damageAttacker 控制是否伤害中心实体；damageVictim 无语义
+                if (!eff.damageAttacker && ent == center) continue;
+                if (ent.invulnerableTime > 0) continue;
 
-            ent.hurt(srcFinal, finalDamage);
+                ent.hurt(srcFinal, finalDamage);
+            }
+        } finally {
+            REACTION_IN_PROGRESS.set(false);
         }
     }
 

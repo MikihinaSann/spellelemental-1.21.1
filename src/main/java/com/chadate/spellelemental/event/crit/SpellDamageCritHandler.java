@@ -2,6 +2,7 @@ package com.chadate.spellelemental.event.crit;
 
 import com.chadate.spellelemental.register.ModAttributes;
 import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
+import net.blay09.mods.hardcorerevival.api.HardcoreRevivalAPI;
 import net.minecraft.world.entity.LivingEntity;
 
 public class SpellDamageCritHandler {
